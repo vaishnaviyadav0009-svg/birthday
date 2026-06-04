@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Portal</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #000000; color: #ffffff; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow: hidden; }
+        .card { background: linear-gradient(145deg, #050b24 0%, #0a1136 100%); border: 3px solid #1e3a8a; border-radius: 24px; width: 100%; max-width: 380px; padding: 45px 30px; text-align: center; box-shadow: 0px 15px 40px rgba(0, 191, 255, 0.25); animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        h1 { color: #00bfff; font-size: 2.4rem; margin-bottom: 12px; font-weight: 800; letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(0, 191, 255, 0.4); }
+        p { color: #ffffff; font-size: 1.05rem; line-height: 1.6; margin-bottom: 30px; }
+        .hint-text { color: #8b5a2b; font-size: 0.95rem; font-weight: 700; margin-top: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        input[type="text"] { width: 100%; padding: 16px; border-radius: 14px; border: 2px solid #1e3a8a; background-color: #000000; color: #ffffff; font-size: 1.15rem; margin-bottom: 18px; outline: none; text-align: center; transition: all 0.3s ease; font-weight: 600; }
+        input[type="text"]:focus { border-color: #00bfff; box-shadow: 0 0 15px rgba(0, 191, 255, 0.5); transform: scale(1.02); }
+        button { width: 100%; padding: 16px; border: none; border-radius: 14px; background: linear-gradient(135deg, #1e3a8a, #00bfff); color: #ffffff; font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3); }
+        button:active { transform: scale(0.96); box-shadow: none; }
+        .error-alert { color: #ff4444; font-size: 1rem; margin-bottom: 15px; min-height: 24px; font-weight: bold; }
+        .hidden { display: none !important; }
+        .gift-emoji { font-size: 5rem; margin-bottom: 15px; animation: float 2.5s ease-in-out infinite; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    </style>
+</head>
+<body>
+    <div id="panel1" class="card">
+        <h1>Identity Check</h1>
+        <p>A verification sequence is active. Please input authorization name.</p>
+        <input type="text" id="nameField" placeholder="ENTER NAME" autocomplete="off">
+        <div id="alert1" class="error-alert"></div>
+        <button onclick="verifyName()">Continue</button>
+        <p class="hint-text">🔒 Authorized Entry Only</p>
+    </div>
+    <div id="panel2" class="card hidden">
+        <h1>Security Token</h1>
+        <p>Name confirmed. Supply operational passphrase to initialize celebration payload.</p>
+        <input type="text" id="tokenField" placeholder="ENTER PASSPHRASE" autocomplete="off">
+        <div id="alert2" class="error-alert"></div>
+        <button onclick="verifyToken()">Unlock Portal</button>
+        <p class="hint-text">💡 Hint: Remember the group title</p>
+    </div>
+    <div id="panel3" class="card hidden">
+        <div class="gift-emoji">🎁</div>
+        <h1>Access Granted</h1>
+        <p style="color: #00bfff; font-weight: 800; font-size: 1.5rem; margin-bottom: 15px;">Happy Birthday, Nikhil!</p>
+        <p style="font-size: 1.1rem; color: #ffffff; line-height: 1.7;">Your surprise environment is ready. Welcome to your personal portal module. May your code stay bug-free and your year be completely legendary! 🚀</p>
+    </div>
+    <script>
+        function verifyName() {
+            const field = document.getElementById('nameField');
+            const alert = document.getElementById('alert1');
+            if (field.value.trim().toLowerCase() === 'nikhil') {
+                document.getElementById('panel1').classList.add('hidden');
+                document.getElementById('panel2').classList.remove('hidden');
+            } else { alert.innerText = field.value.trim() === "" ? "Terminal field is blank." : "Access Denied: Invalid User ID."; }
+        }
+        function verifyToken() {
+            const field = document.getElementById('tokenField');
+            const alert = document.getElementById('alert2');
+            if (field.value.trim().toLowerCase() === 'mittar') {
+                document.getElementById('panel2').classList.add('hidden');
+                document.getElementById('panel3').classList.remove('hidden');
+            } else { alert.innerText = field.value.trim() === "" ? "Security token missing." : "Invalid token string. Try again."; }
+        }
+    </script>
+</body>
+</html>
